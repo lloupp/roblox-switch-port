@@ -102,6 +102,14 @@ do repo. **Ação:** parar de usar emulador como veredito; os artefatos vão par
 v0.2 com notas honestas e serão validados primeiro no hardware real (Sphaira/hbmenu),
 onde a stack libnx roda nativamente na Atmosphere.
 
+### e20 (2026-12-24, fim da tarde): o console-alvo é Switch 2 — trilha completa reorientada
+
+Descoberto que o aparelho do usuário é um **Nintendo Switch 2**: a trilha Linux4Switch/
+Cordial-Tegra-X1 não se aplica (sem kernel comunitário p/ T239) e Atmosphère não existe
+para ns2. Novo plano documentado em `docs/SWITCH2.md`: acesso via kaiHEN (exige firmware
+≤ 23.0.1, sem downgrade), NROs nativos recompiláveis com libounce (ouncebrew/ounce-devkit), e o caminho do Roblox completo dentro do **NX2PC v0.5.5** (Arch ARM no guest LKL
+com GPU+som; lançado 24/12/2026) — fronteira ainda não explorada por ninguém.
+
 ## O que NÃO vai funcionar no Eden (alinhamento de expectativa)
 
 - Rodar o **Cordial completo** dentro do Eden exige portar todo `native/` + runtime Rust
