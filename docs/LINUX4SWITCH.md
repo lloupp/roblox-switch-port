@@ -65,6 +65,13 @@ echo $XDG_SESSION_TYPE                    # ideally "wayland"
 ### 2. Copiar e instalar o kit
 Transferir `backend/switch-kit-0.37.2/` para o console (scp/ssh ou pendrive USB-C).
 
+Atalho automatizado rodando no próprio Switchroot (valida SHA256, checa Vulkan/Wayland/espaço e instala):
+
+```sh
+./scripts/install-cordial-l4t.sh              # padrão: AppImage extraído -> ~/.local/bin/cordial
+./scripts/install-cordial-l4t.sh --pkg rpm    # ou pacote nativo (dnf/apt) conforme a distro
+```
+
 ```sh
 # Fedora switchroot:
 sudo dnf install ./cordial-0.37.2-1.fc4X.aarch64.rpm     # X = 44/45 conforme a distro
