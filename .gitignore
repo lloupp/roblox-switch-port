@@ -1,0 +1,13 @@
+*.AppImage
+*.xapk
+*.apk
+*.so
+emulator/
+backend/cordial-root/
+backend/squashfs.img
+backend/glibc-arm64.deb
+port/build/
+launcher/build/
+work/
+work2/
+*.log
