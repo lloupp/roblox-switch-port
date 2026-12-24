@@ -6,6 +6,8 @@ emulator/
 backend/cordial-root/
 backend/squashfs.img
 backend/glibc-arm64.deb
+# Binários de release (kit p/ Switch físico) — não versionar; ver docs/LINUX4SWITCH.md
+backend/switch-kit-*/
 port/build/
 launcher/build/
 work/
