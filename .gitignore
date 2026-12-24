@@ -10,10 +10,16 @@ backend/glibc-arm64.deb
 backend/switch-kit-*/
 
 # Clones upstream e extrações grandes do Roblox (reobtíveis; ver docs em cada trilha):
-sources/          # clones de cordial/openrbx/bloxicon/switchblox (812 MB+ só o openrbx)
-tools/            # clones de referência (libnx-src, pacman-packages, lz4...)
-backend/apkdir/   # APK do Roblox extraído (~120 MB)
-backend/xapk/     # com.roblox.client.apk + libroblox.so (>100 MB cada — GitHub rejeita)
+# sources = clones de cordial/openrbx/bloxicon/switchblox (openrbx tem 812 MB)
+sources/
+# tools = clones de referência (libnx-src, pacman-packages, lz4...)
+tools/
+# backend/apkdir = APK do Roblox extraído (~120 MB); xapk = client.apk + libroblox.so (>100 MB cada — GitHub rejeita)
+backend/apkdir/
+backend/xapk/
+# Scaffolding local de experimentos (paths amarrados à máquina; recriáveis)
+backend/sysroot/
+backend/android/
 port/build/
 launcher/build/
 work/
