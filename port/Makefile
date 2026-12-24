@@ -11,7 +11,12 @@ BUILD   := build
 SRC     := switch/test_main.cpp
 CXX     := $(DEVKITPRO)/devkitA64/bin/aarch64-none-elf-g++
 INC     := -I$(DEVKITPRO)/libnx/include
-FLAGS   := -O1 -g3 -std=c++17 -fno-rtti -march=armv8-a
+# e19 (2026-12-24): -O1 -> -O2. Resultado ambíguo sob emulador: probes mínimos
+# sobreviveram uma vez em cada flag, mas harness E launcher simples panicam (~2 s,
+# assinatura libnx "Userspace PANIC info2=0x4" + salto p/ endereço não mapeado) nos
+# dois níveis de otimização => não é nível de otimização. Evidência definitiva =
+# teste em hardware real (Sphaira/hbmenu); ver docs/CAMINHOS-2026.md e release v0.2.
+FLAGS   := -O2 -g3 -std=c++17 -fno-rtti -march=armv8-a
 LDFLAGS := -L$(DEVKITPRO)/libnx/lib \
   -Wl,--start-group -lnx -lstdc++ -lc -lgcc -lm -Wl,--end-group \
   -T$(DEVKITPRO)/libnx/switch.ld --specs=nosys.specs \

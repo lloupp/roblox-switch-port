@@ -90,6 +90,18 @@ Feito nesta sessão (itens 3, 4 e 7 acima):
 - **Conclusão prática:** o harness Eden fica como validador secundário; a trilha ativa
   passa a ser a de hardware — ver `docs/LINUX4SWITCH.md`.
 
+### e19 (2026-12-24, tarde): revisão — emulador não valida mais NRO nenhum
+
+Rebuild do harness com `-O2` panicou igual ao `-O1` (2/2 runs no Suyu), e o **launcher
+simples** (`roblox-switch.nro`, antes estável por 12 s) também passou a panicar (~2 s,
+mesma assinatura `Userspace PANIC info2=0x4` → ExceptionRaised + salto p/ endereço não
+mapeado). Ou seja: todos os NROs buildados com devkitA64 16.1/libnx-4.12 atuais panicam
+sob Suyu/Eden de forma não-determinística, incluindo builds antes "bons". Suspeita:
+ambiente do host (libs/atualizações) ou regressão toolchain×emulador — fora do alcance
+do repo. **Ação:** parar de usar emulador como veredito; os artefatos vão para o release
+v0.2 com notas honestas e serão validados primeiro no hardware real (Sphaira/hbmenu),
+onde a stack libnx roda nativamente na Atmosphere.
+
 ## O que NÃO vai funcionar no Eden (alinhamento de expectativa)
 
 - Rodar o **Cordial completo** dentro do Eden exige portar todo `native/` + runtime Rust
