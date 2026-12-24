@@ -11,12 +11,18 @@ int main() {
     consoleInit(nullptr);
     printf("=== Cordial Switch port (libnx backends) ===\n");
     cordial_switch::VideoBackend video;
-    printf("video: %s\n", video.init() ? "OK framebuffer" : "FAIL");
+    bool video_ok = video.init();
+    printf("video: %s\n", video_ok ? "OK framebuffer" : "FAIL");
     video.clear(RGBA8_MAXALPHA(0, 0, 255)); // blue = backend alive
 
     cordial_switch::AudioBackend audio;
-    printf("audio: %s\n", audio.open(48000, 2) ? "OK audout" : "FAIL");
-    printf("write_silence: %s\n", audio.write_silence() ? "OK" : "FAIL");
+    bool audio_ok = audio.open(48000, 2);
+    printf("audio: %s\n", audio_ok ? "OK audout" : "FAIL");
+    bool silence_ok = audio.write_silence();
+    printf("write_silence: %s\n", silence_ok ? "OK" : "FAIL");
+    // Recycle loop: append -> GetReleased -> append (no audoutPlayBuffer: it blocks).
+    bool recycle_ok = audio.recycle(4);
+    printf("recycle: %s\n", recycle_ok ? "OK" : "FAIL");
     // Keep process alive ~3 s so the console (screenshot) shows the prints.
     for (int i = 0; i < 30; ++i) { svcSleepThread(100000000ULL); }
 
@@ -29,5 +35,10 @@ int main() {
 
     audio.close(); video.exit();
     printf("=== clean exit ===\n");
+    // Evidence: console is not captured by Eden, so persist results to sdmc.
+    if (FILE* f = fopen("sdmc:/cordial-test.log", "w")) {
+        fprintf(f, "video=%d audio=%d silence=%d recycle=%d\n", video_ok, audio_ok, silence_ok, recycle_ok);
+        fclose(f);
+    }
     return 0;
 }

@@ -1,5 +1,6 @@
 // Port: Cordial native/ -> libnx audio (replaces alsa_backend.cpp / pipewire_backend.cpp)
 // Host backend: audout (IAudioOut), 48 kHz stereo S16. Silence = PCM zero.
+// Recycle loop: append -> GetReleased -> append (no audoutPlayBuffer: it blocks).
 #include <switch.h>
 #include <cstdio>
 #include <cstring>
@@ -35,6 +36,20 @@ public:
     bool write_silence() { // queue one buffer; caller re-queues on release
         if (!open_) return false;
         return R_SUCCEEDED(audoutAppendAudioOutBuffer(&buf_));
+    }
+    // Recycle loop: append -> GetReleased -> append (no audoutPlayBuffer: it blocks).
+    bool recycle(u32 iterations) {
+        if (!open_) return false;
+        // One buffer is already queued by write_silence(); recycle it:
+        // GetReleased (blocks until played) -> append again. Never append twice.
+        for (u32 i = 0; i < iterations; ++i) {
+            AudioOutBuffer* released = nullptr;
+            u32 count = 0;
+            if (R_FAILED(audoutGetReleasedAudioOutBuffer(&released, &count))) return false;
+            printf("recycle[%u]: released=%p count=%u\n", i, (void*)released, count);
+            if (R_FAILED(audoutAppendAudioOutBuffer(&buf_))) return false;
+        }
+        return true;
     }
     void close() { if (open_) { audoutStopAudioOut(); audoutExit(); open_ = false; } }
 };
